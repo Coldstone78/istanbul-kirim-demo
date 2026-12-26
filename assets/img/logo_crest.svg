@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none" role="img" aria-label="İstanbul Kırım Derneği 1952 Amblemi">
+  <defs>
+    <linearGradient id="crestBg" x1="0" y1="0" x2="120" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14324E"/>
+      <stop offset="100%" stop-color="#0B1A28"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="20" y1="15" x2="100" y2="105" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E7C66B"/>
+      <stop offset="50%" stop-color="#C89D3C"/>
+      <stop offset="100%" stop-color="#A87E26"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Institutional Seal -->
+  <circle cx="60" cy="60" r="56" fill="url(#crestBg)" stroke="url(#goldGrad)" stroke-width="3"/>
+  <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(231,198,107,0.35)" stroke-width="1"/>
+  <!-- Crimean Sky Arch Highlight -->
+  <path d="M16 58 A44 44 0 0 1 104 58" fill="rgba(58,134,183,0.22)"/>
+  <!-- Traditional Tarak Tamga (Respectful Centered Top Position) -->
+  <g fill="url(#goldGrad)">
+    <rect x="36" y="25" width="48" height="7" rx="1.5"/>
+    <rect x="36" y="25" width="7" height="26" rx="1.5"/>
+    <rect x="77" y="25" width="7" height="26" rx="1.5"/>
+    <rect x="56.5" y="25" width="7" height="31" rx="1.5"/>
+    <rect x="30" y="45" width="13" height="6" rx="1.2"/>
+    <rect x="77" y="45" width="13" height="6" rx="1.2"/>
+    <rect x="49.5" y="51" width="21" height="6" rx="1.2"/>
+  </g>
+  <!-- Refined Istanbul Skyline Silhouette (Bridge, Galata, Mosque Domes) -->
+  <path d="M16 77 L24 77 L24 67 L26 67 L26 77 L34 77 L34 64 L36 64 L36 77 L44 77 L46 72 L48 72 L50 77 L56 77 L56 71 L58 66 L60 63 L62 66 L64 71 L64 77 L71 77 L74 71 Q78 67 82 71 L85 77 L88 77 L88 67 L90 67 L90 77 L104 77 L104 80 L16 80 Z" fill="rgba(255,255,255,0.86)"/>
+  <!-- Bridge suspension cables -->
+  <path d="M25 69 Q30 74 35 66" stroke="rgba(255,255,255,0.7)" stroke-width="1.1" fill="none"/>
+  <!-- Gold Divider & Founding Year 1952 -->
+  <line x1="28" y1="84" x2="92" y2="84" stroke="url(#goldGrad)" stroke-width="1.2" opacity="0.8"/>
+  <text x="60" y="99" text-anchor="middle" fill="#E7C66B" font-family="Georgia, serif" font-size="13" font-weight="700" letter-spacing="2.2">1952</text>
+</svg>
