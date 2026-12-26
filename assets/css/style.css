@@ -1255,11 +1255,13 @@ button, input, select, textarea { font-family: inherit; }
 }
 .president-quote {
   font-family: var(--font-serif);
-  font-size: 1.12rem;
+  font-size: 1.08rem;
   line-height: 1.65;
   color: var(--navy-900);
   margin: 0 0 16px;
-  font-style: italic;
+  font-style: normal;
+  border-left: 3px solid var(--gold-500);
+  padding-left: 16px;
 }
 .president-meta {
   font-size: 0.92rem;
