@@ -223,7 +223,10 @@ button, input, select, textarea { font-family: inherit; }
 .brand img {
   width: 50px;
   height: 50px;
-  border-radius: 50%;
+  border-radius: 9px;
+  border: 1.5px solid var(--gold-500);
+  object-fit: cover;
+  background: #CBE4F9;
   box-shadow: 0 3px 10px rgba(15, 34, 51, 0.16);
 }
 .brand-text { display: flex; flex-direction: column; line-height: 1.15; }
@@ -1180,10 +1183,134 @@ button, input, select, textarea { font-family: inherit; }
 .founder-item strong { display: block; font-size: 0.88rem; color: var(--navy-900); }
 .founder-item span { font-size: 0.76rem; color: var(--ink-500); }
 
+/* ---------- President Spotlight (Başkan Celâl İçten) ---------- */
+.president-section {
+  padding: 56px 0;
+  background: linear-gradient(180deg, var(--cream-50) 0%, #F2ECE0 100%);
+  border-top: 1px solid var(--border);
+}
+.president-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-left: 5px solid var(--gold-500);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 32px;
+  padding: 32px 36px;
+  align-items: center;
+}
+.president-portrait {
+  background: linear-gradient(155deg, var(--navy-950) 0%, var(--navy-800) 100%);
+  border-radius: 16px;
+  padding: 24px 18px;
+  text-align: center;
+  color: var(--white);
+  border: 1px solid rgba(221, 183, 93, 0.45);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.president-monogram {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  background: rgba(221, 183, 93, 0.14);
+  border: 2px solid var(--gold-400);
+  color: var(--gold-400);
+  font-family: var(--font-serif);
+  font-size: 2rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.president-portrait .p-title {
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--gold-400);
+}
+.president-portrait .p-name {
+  font-family: var(--font-serif);
+  font-size: 1.32rem;
+  font-weight: 700;
+  color: var(--white);
+  margin: 0;
+}
+.president-portrait .p-since {
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.78);
+}
+.president-portrait .p-photo-hint {
+  margin-top: 4px;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.56);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: 10px;
+  width: 100%;
+}
+.president-quote {
+  font-family: var(--font-serif);
+  font-size: 1.12rem;
+  line-height: 1.65;
+  color: var(--navy-900);
+  margin: 0 0 16px;
+  font-style: italic;
+}
+.president-meta {
+  font-size: 0.92rem;
+  color: var(--ink-700);
+  margin: 0 0 18px;
+}
+.president-milestones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+.milestone-chip {
+  background: var(--cream-50);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 7px 12px;
+  font-size: 0.82rem;
+  color: var(--navy-900);
+}
+.milestone-chip strong { color: var(--gold-600); margin-right: 4px; }
+
 /* Board Grid */
+.board-lead {
+  background: linear-gradient(135deg, var(--navy-900) 0%, var(--navy-800) 100%);
+  color: var(--white);
+  border: 1px solid rgba(221, 183, 93, 0.45);
+  border-radius: var(--radius-md);
+  padding: 24px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.board-lead-left { display: flex; align-items: center; gap: 18px; }
+.board-lead .board-avatar {
+  width: 64px;
+  height: 64px;
+  font-size: 1.4rem;
+  background: rgba(221, 183, 93, 0.18);
+  border: 2px solid var(--gold-400);
+}
+.board-lead .board-role { color: var(--gold-400); }
+.board-lead .board-name { color: var(--white); font-size: 1.38rem; }
+.board-lead-desc { font-size: 0.88rem; color: rgba(255, 255, 255, 0.8); margin: 4px 0 0; max-width: 560px; }
+
 .board-grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   margin-bottom: 24px;
 }
@@ -1625,7 +1752,7 @@ button, input, select, textarea { font-family: inherit; }
   .trust-strip { grid-template-columns: repeat(3, 1fr); }
   .trust-item:nth-child(3) { border-right: none; }
   .trust-item:nth-child(n+4) { border-top: 1px solid var(--border); }
-  .living-grid, .house-grid, .magazine-layout, .burs-grid, .symbols-card, .contact-grid {
+  .living-grid, .house-grid, .magazine-layout, .burs-grid, .symbols-card, .contact-grid, .president-card {
     grid-template-columns: 1fr;
   }
   .video-grid { grid-template-columns: repeat(2, 1fr); }
@@ -1652,7 +1779,7 @@ button, input, select, textarea { font-family: inherit; }
     grid-template-columns: 1fr;
   }
   .field.full { grid-column: span 1; }
-  .house-grid, .symbols-card, .contact-card, .form-card, .directory-box { padding: 20px; }
+  .house-grid, .symbols-card, .contact-card, .form-card, .directory-box, .president-card { padding: 20px; }
   .photo-bento { grid-template-columns: 1fr; grid-template-rows: 210px 170px 170px; }
   .photo-bento figure:first-child { grid-row: span 1; }
   .demo-pill-wrap { right: 12px; bottom: 12px; }

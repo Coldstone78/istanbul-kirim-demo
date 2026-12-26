@@ -316,10 +316,45 @@
     });
   });
 
-  /* ---------- Board Members Grid + Bio Modal ---------- */
+  /* ---------- Board Members Grid + President Lead + Bio Modal ---------- */
+  const boardLead = $('#boardLead');
   const boardGrid = $('#boardGrid');
+
+  function openMemberBio(idx) {
+    const m = DATA.board[idx];
+    if (!m) return;
+    openModal(
+      `${m.name} — ${m.role}`,
+      m.bio.map((p) => `<p style="margin:0 0 12px;color:var(--ink-700);line-height:1.7;">${escHtml(p)}</p>`).join('')
+    );
+  }
+
+  const openPresBioBtn = $('#openPresidentBioBtn');
+  if (openPresBioBtn) {
+    openPresBioBtn.addEventListener('click', () => openMemberBio(0));
+  }
+
+  if (boardLead && DATA.board[0]) {
+    const p = DATA.board[0];
+    boardLead.innerHTML = `
+      <div class="board-lead">
+        <div class="board-lead-left">
+          <div class="board-avatar" aria-hidden="true">${escHtml(p.initials)}</div>
+          <div>
+            <div class="board-role">Yönetim Kurulu Başkanı · Mart 1993'ten Bugüne</div>
+            <h4 class="board-name">${escHtml(p.name)}</h4>
+            <p class="board-lead-desc">Bahçesaray Dergisi İmtiyaz Sahibi · Ankara Kırım Vakfı Kurucu Üyesi · 33 yıldır İstanbul Kırım Derneği Başkanı</p>
+          </div>
+        </div>
+        <button type="button" class="btn btn-gold btn-sm" data-bio-idx="0">Tam Özgeçmişi Oku →</button>
+      </div>
+    `;
+    const leadBtn = $('[data-bio-idx="0"]', boardLead);
+    if (leadBtn) leadBtn.addEventListener('click', () => openMemberBio(0));
+  }
+
   if (boardGrid) {
-    boardGrid.innerHTML = DATA.board.map((m, idx) => `
+    boardGrid.innerHTML = DATA.board.slice(1).map((m, idx) => `
       <div class="board-card">
         <div class="board-avatar" aria-hidden="true">${escHtml(m.initials)}</div>
         <div>
@@ -327,30 +362,14 @@
           <h4 class="board-name">${escHtml(m.name)}</h4>
         </div>
         ${m.bio.length
-          ? `<button type="button" class="news-action" data-bio-idx="${idx}" style="margin-top:auto;">Özgeçmişi Oku →</button>`
+          ? `<button type="button" class="news-action" data-bio-idx="${idx + 1}" style="margin-top:auto;">Özgeçmişi Oku →</button>`
           : `<span style="font-size:0.8rem;color:var(--ink-500);margin-top:auto;">Fotoğraf ve özgeçmiş yönetimden eklenecek</span>`
         }
       </div>
-    `).join('') + `
-      <div class="board-card" style="background:var(--cream-50);border-style:dashed;border-color:var(--gold-500);">
-        <img src="assets/img/logo_orig.gif" alt="1952 Tarihî İstanbul Kırım Derneği Logosu" style="width:52px;height:52px;border-radius:10px;border:1px solid var(--border);" />
-        <div>
-          <div class="board-role">Tarihî 1952 Amblemimiz</div>
-          <h4 class="board-name">Yönetim İletişimi</h4>
-        </div>
-        <a href="#iletisim" class="news-action" style="margin-top:auto;">Yönetime Mesaj Bırak →</a>
-      </div>
-    `;
+    `).join('');
 
     $$('[data-bio-idx]', boardGrid).forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const m = DATA.board[Number(btn.dataset.bioIdx)];
-        if (!m) return;
-        openModal(
-          `${m.name} — ${m.role}`,
-          m.bio.map((p) => `<p style="margin:0 0 12px;color:var(--ink-700);line-height:1.7;">${escHtml(p)}</p>`).join('')
-        );
-      });
+      btn.addEventListener('click', () => openMemberBio(Number(btn.dataset.bioIdx)));
     });
   }
 
@@ -561,8 +580,8 @@
             <tbody>
               <tr>
                 <td><strong>Ana Sayfa & Görsel</strong></td>
-                <td class="tag-bad">Doğrudan Hakkımızda metni; Hansaray fotoğrafı ortadan ikiye bölünmüş; küçük beyaz kutulu GIF logo</td>
-                <td class="tag-good">Tek bütün Hansaray vitrini, kurumsal 1952 arması, güven istatistikleri, hızlı aksiyon butonları</td>
+                <td class="tag-bad">Doğrudan Hakkımızda metni; Hansaray fotoğrafı ortadan ikiye bölünmüş; logo köşede küçük kalmış</td>
+                <td class="tag-good">Tek bütün Hansaray vitrini, 1952 dernek logomuz çerçeveli ve belirgin, Başkanın Mesajı bölümü ve güven istatistikleri</td>
               </tr>
               <tr>
                 <td><strong>Kırık Linkler & E-posta</strong></td>
